@@ -1,0 +1,73 @@
+<div class="u-container">
+  <style>
+    .u-container { font-family: 'Segoe UI', Arial; max-width: 800px; margin: auto; background: #fdfdfd; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+    .u-header { background: #34495e; color: white; padding: 25px; text-align: center; }
+    .u-instr { background: #f4f6f7; padding: 15px; border-bottom: 1px solid #eee; font-size: 0.9em; border-left: 5px solid #34495e; margin: 10px; }
+    .u-content { padding: 20px; }
+    .u-pregunta { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+    .u-opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .u-btn { padding: 10px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; background: white; text-align: left; }
+    .u-btn.selected { border-color: #34495e; background: #ebedef; }
+    .u-btn.correct { background: #d4edda !important; border-color: #28a745 !important; }
+    .u-btn.wrong { background: #f8d7da !important; border-color: #dc3545 !important; }
+    .u-verificar { background: #34495e; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+    .u-feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: bold; }
+  </style>
+
+  <div class="u-header">
+    <h2>Unidad 8: Sectores Económicos y Transporte</h2>
+    <p>Geografía del Ecuador - Licencia Tipo E</p>
+  </div>
+
+  <div class="u-instr">
+    <strong>Instrucciones:</strong> Evalúa tu conocimiento sobre la producción nacional.
+  </div>
+
+  <div class="u-content">
+    <div class="u-pregunta" id="u8q1">
+      <p><strong>1. El transporte y la logística pertenecen al sector económico:</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU8(this,'u8q1','C')">A) Primario</button>
+        <button class="u-btn" onclick="selU8(this,'u8q1','B')">B) Secundario</button>
+        <button class="u-btn" onclick="selU8(this,'u8q1','C')">C) Terciario (Servicios)</button>
+      </div>
+      <div class="u-feedback" id="fbu8q1"></div>
+      <button class="u-verificar" onclick="verU8('u8q1','C','El sector terciario engloba servicios como transporte, comercio y banca.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u8q2">
+      <p><strong>2. ¿Cuál es el principal producto agrícola de exportación del Ecuador?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU8(this,'u8q2','A')">A) Banano</button>
+        <button class="u-btn" onclick="selU8(this,'u8q2','B')">B) Flores</button>
+        <button class="u-btn" onclick="selU8(this,'u8q2','C')">C) Cacao</button>
+      </div>
+      <div class="u-feedback" id="fbu8q2"></div>
+      <button class="u-verificar" onclick="verU8('u8q2','A','Ecuador es el primer exportador mundial de banano.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u8q3">
+      <p><strong>3. ¿Qué hidroeléctrica es la de mayor capacidad instalada en el país?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU8(this,'u8q3','B')">A) Paute - Molino</button>
+        <button class="u-btn" onclick="selU8(this,'u8q3','B')">B) Coca Codo Sinclair</button>
+      </div>
+      <div class="u-feedback" id="fbu8q3"></div>
+      <button class="u-verificar" onclick="verU8('u8q3','B','Aporta 1.500 MW al Sistema Nacional Interconectado.')">Verificar</button>
+    </div>
+  </div>
+
+  <script>
+    var resU8 = {}; var doneU8 = {};
+    function selU8(el, q, l){ if(doneU8[q]) return; resU8[q]=l; el.parentNode.querySelectorAll('.u-btn').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
+    function verU8(q, c, f){
+      if(doneU8[q] || !resU8[q]) return; doneU8[q]=true;
+      var p = document.getElementById(q); var fb = document.getElementById('fb'+q);
+      p.querySelectorAll('.u-btn').forEach(b=>{
+        if(b.innerText.startsWith(c)) b.classList.add('correct');
+        else if(b.innerText.startsWith(resU8[q])) b.classList.add('wrong');
+      });
+      fb.style.display = 'block'; fb.innerHTML = (resU8[q]==c ? '✅ Correcto. ' : '❌ Incorrecto. ') + f;
+    }
+  </script>
+</div>
